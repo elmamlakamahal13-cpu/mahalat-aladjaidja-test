@@ -9,34 +9,27 @@
 :root{--bg:#101114;--card:#1b1d22;--gold:#e4b84f;--muted:#aeb2bc;--line:#30333a;--green:#237b50}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Tahoma,Arial,sans-serif}
 header{padding:25px 18px 20px;background:linear-gradient(135deg,#332817,#111318);border-bottom:1px solid var(--line)}
-.wrap{max-width:980px;margin:auto;padding:0 15px}
-h1{margin:0;color:var(--gold);font-size:27px}header p{margin:9px 0 0;color:#ddd}
+.wrap{max-width:980px;margin:auto;padding:0 15px}h1{margin:0;color:var(--gold);font-size:27px}header p{margin:9px 0 0;color:#ddd}
 .toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
 input,select,button,textarea{font:inherit;border-radius:10px;padding:12px;border:1px solid var(--line)}
-input,select,textarea{background:#15171c;color:white;min-width:0}
-input[type=checkbox]{width:auto;accent-color:var(--gold)}
-#search{flex:1;min-width:180px}
-button{background:var(--gold);color:#171717;border:0;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.5;cursor:wait}
-button.secondary{background:#30343c;color:#fff}button.danger{background:#9f3333;color:white}
-button.success{background:var(--green);color:white}
+input,select,textarea{background:#15171c;color:white;min-width:0}input[type=checkbox]{width:auto;accent-color:var(--gold)}
+#search{flex:1;min-width:180px}button{background:var(--gold);color:#171717;border:0;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5;cursor:wait}button.secondary{background:#30343c;color:#fff}button.danger{background:#9f3333;color:white}button.success{background:var(--green);color:white}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px;padding-bottom:25px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden;position:relative}
 .card img{width:100%;height:175px;object-fit:cover;background:#292c33}
-.cardbody{padding:14px}.card h3{margin:0 0 8px;color:var(--gold)}
-.meta{color:var(--muted);font-size:14px;line-height:1.8}
+.cardbody{padding:14px}.card h3{margin:0 0 8px;color:var(--gold)}.meta{color:var(--muted);font-size:14px;line-height:1.8}
 .actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.actions a,.actions button{flex:1;text-align:center;text-decoration:none;padding:11px;border-radius:9px;font-weight:bold;min-width:90px}
 .call{background:#237b50;color:white}.video{background:#343943;color:white}
 .panel{background:var(--card);border:1px solid var(--line);padding:16px;border-radius:14px;margin:20px 0}
-.panel h2{font-size:20px;color:var(--gold);margin-top:0}
-.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
-.formgrid input,.formgrid select,.formgrid textarea{width:100%}.wide{grid-column:1/-1}
-.hidden{display:none!important}.hint{color:var(--muted);font-size:13px;line-height:1.7}
-#status{padding:10px;color:var(--muted)}footer{text-align:center;color:#777;padding:18px;font-size:12px}
-.badge{display:inline-block;background:#73551b;color:#ffe3a0;padding:5px 9px;border-radius:20px;font-size:12px;margin-bottom:8px}
+.panel h2{font-size:20px;color:var(--gold);margin-top:0}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.formgrid input,.formgrid select,.formgrid textarea{width:100%}.wide{grid-column:1/-1}.hidden{display:none!important}
+.hint{color:var(--muted);font-size:13px;line-height:1.7}#status{padding:10px;color:var(--muted)}
+footer{text-align:center;color:#777;padding:18px;font-size:12px}.badge{display:inline-block;background:#73551b;color:#ffe3a0;padding:5px 9px;border-radius:20px;font-size:12px;margin-bottom:8px}
 .offer{border:1px solid #8c6725;background:#2b2417;padding:9px;border-radius:9px;margin-top:10px;line-height:1.7}
-.adminbox{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
-.small{font-size:12px;color:var(--muted)}.section-title{color:var(--gold)}
+.adminbox{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}.small{font-size:12px;color:var(--muted)}
+.section-title{color:var(--gold)}.warning{border:1px solid #a66b22;background:#332716;padding:12px;border-radius:10px;margin:12px 0;line-height:1.8}
+.history{margin-top:8px;padding:8px;background:#15171c;border-radius:8px;line-height:1.8}
 </style>
 </head>
 <body>
@@ -103,7 +96,7 @@ button.success{background:var(--green);color:white}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import { getFirestore, collection, getDocs, addDoc, deleteDoc, doc, updateDoc, query, where } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { getFirestore, collection, getDocs, addDoc, deleteDoc, doc, updateDoc, query, where, arrayUnion } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCSdv6Cz1PcKt0p8V80RowrJigw2UmLreg",
@@ -119,9 +112,7 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 const $ = id => document.getElementById(id);
-let allShops = [];
-let isAdmin = false;
-let editingId = null;
+let allShops = [], allAdminShops = [], isAdmin = false, editingId = null;
 
 const CLOUDINARY_CLOUD_NAME = "jjbqfz0s";
 const CLOUDINARY_UPLOAD_PRESET = "mahalat_upload";
@@ -139,8 +130,7 @@ async function uploadToCloudinary(file) {
   return result.secure_url;
 }
 async function uploadSelectedFiles(inputId) {
-  const files = [...($(inputId).files || [])];
-  const urls = [];
+  const files = [...($(inputId).files || [])], urls = [];
   for (let i = 0; i < files.length; i++) {
     $("status").textContent = `جارٍ رفع الملف ${i+1} من ${files.length}...`;
     urls.push(await uploadToCloudinary(files[i]));
@@ -150,8 +140,46 @@ async function uploadSelectedFiles(inputId) {
 function safeText(value=""){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function validHttpUrl(value){try{const u=new URL(value);return u.protocol==="https:"||u.protocol==="http:";}catch{return false;}}
 function dateValue(v){if(!v)return "";const d=new Date(v);return isNaN(d)?String(v).slice(0,10):d.toISOString().slice(0,10);}
+function localDate(d=new Date()){
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+}
+function daysUntil(date){
+  if(!date)return null;
+  const a=new Date(localDate()+"T12:00:00"), b=new Date(date+"T12:00:00");
+  return Math.ceil((b-a)/86400000);
+}
 function isExpired(s){return !!s.subscriptionEndsAt && new Date(s.subscriptionEndsAt+"T23:59:59") < new Date();}
 function offerIsLive(s){return !!s.offerActive && !!s.offerTitle && (!s.offerEndsAt || new Date(s.offerEndsAt+"T23:59:59") >= new Date());}
+
+async function renewSubscription(id, days) {
+  const shop=allAdminShops.find(s=>s.id===id);
+  if(!shop)return;
+  const today=localDate();
+  const oldEnd=shop.subscriptionEndsAt||today;
+  const base=oldEnd>today?oldEnd:today;
+  const d=new Date(base+"T12:00:00");
+  d.setDate(d.getDate()+days);
+  const newEnd=localDate(d);
+  const label=days===365?"سنة":`${days} يوماً`;
+  if(!confirm(`تجديد اشتراك "${shop.name}" لمدة ${label}؟\nتاريخ الانتهاء الجديد: ${newEnd}`))return;
+  try{
+    const update={
+      subscriptionEndsAt:newEnd,
+      subscriptionStartedAt:shop.subscriptionStartedAt||today,
+      renewalHistory:arrayUnion({date:today,days,newEnd})
+    };
+    // إعادة الإظهار فقط إذا كان الإخفاء السابق بسبب انتهاء الاشتراك،
+    // ولا نغيّر المحل الذي أخفاه المدير يدوياً.
+    if(shop.hiddenReason==="subscription_expired"){
+      update.active=true;
+      update.hiddenReason=null;
+    }
+    await updateDoc(doc(db,"shops",id),update);
+    await loadAdmin(); await loadPublic();
+    alert("تم تجديد الاشتراك بنجاح.");
+  }catch(e){alert("تعذر التجديد: "+e.message);}
+}
+
 function shopCard(s, admin=false){
   const images=[...(Array.isArray(s.imageUrls)?s.imageUrls:[]),...(validHttpUrl(s.imageUrl||"")?[s.imageUrl]:[])];
   const videos=[...(Array.isArray(s.videoUrls)?s.videoUrls:[]),...(validHttpUrl(s.videoUrl||"")?[s.videoUrl]:[])];
@@ -159,12 +187,27 @@ function shopCard(s, admin=false){
   const video=[...new Set(videos)].map(u=>`<a class="video" target="_blank" rel="noopener" href="${safeText(u)}">مشاهدة الفيديو</a>`).join("");
   const vip=s.vip?'<span class="badge">★ محل VIP</span>':"";
   const offer=offerIsLive(s)?`<div class="offer"><b>عرض خاص: ${safeText(s.offerTitle)}</b><br>${safeText(s.offerDetails||"")}<br><span class="small">${s.offerEndsAt?"ينتهي: "+safeText(s.offerEndsAt):""}</span></div>`:"";
-  const adminInfo=admin?`<div class="adminbox small">الاشتراك: ${s.subscriptionEndsAt?"ينتهي "+safeText(s.subscriptionEndsAt):"دون تاريخ انتهاء"}${isExpired(s)?" · منتهي":""}<br>الحالة: ${s.active?"ظاهر":"مخفي"}</div>`:"";
+  const remaining=daysUntil(s.subscriptionEndsAt);
+  const adminInfo=admin?`<div class="adminbox small">
+    الاشتراك: ${s.subscriptionEndsAt?"ينتهي "+safeText(s.subscriptionEndsAt):"دون تاريخ انتهاء"}
+    ${isExpired(s)?" · منتهي":""}
+    ${remaining!==null&&!isExpired(s)&&remaining<=7?`<br><b style="color:#ffc36b">تنبيه: بقي ${Math.max(0,remaining)} يوم على انتهاء الاشتراك</b>`:""}
+    <br>الحالة: ${s.active?"ظاهر":"مخفي"}${s.hiddenReason==="manual"?" · إخفاء يدوي":s.hiddenReason==="subscription_expired"?" · إخفاء بسبب انتهاء الاشتراك":""}
+    ${Array.isArray(s.renewalHistory)&&s.renewalHistory.length?`<div class="history"><b>آخر التجديدات:</b><br>${s.renewalHistory.slice(-5).reverse().map(r=>`${safeText(r.date)} — ${r.days} يوم — ينتهي ${safeText(r.newEnd)}`).join("<br>")}</div>`:""}
+  </div>`:"";
   return `<article class="card">${image}<div class="cardbody">${vip}<h3>${safeText(s.name)}</h3>
     <div class="meta">${safeText(s.category||"")}${s.category?" · ":""}${safeText(s.area||"قرية العجائجة")}<br>${safeText(s.phone||"")}</div>
     ${offer}<div class="actions"><a class="call" href="tel:${safeText(s.phone||"").replace(/[^0-9+]/g,"")}">اتصال بالمحل</a>${video}</div>
     ${adminInfo}
-    ${admin?`<div class="actions"><button data-edit="${s.id}">تعديل</button><button class="secondary" data-vip="${s.id}" data-value="${s.vip?'1':'0'}">${s.vip?"إلغاء VIP":"تفعيل VIP"}</button></div>
+    ${admin?`<div class="actions">
+      <button data-edit="${s.id}">تعديل</button>
+      <button class="secondary" data-vip="${s.id}" data-value="${s.vip?'1':'0'}">${s.vip?"إلغاء VIP":"تفعيل VIP"}</button>
+    </div>
+    <div class="actions">
+      <button data-renew="30" data-id="${s.id}">تجديد 30 يوم</button>
+      <button data-renew="90" data-id="${s.id}">تجديد 90 يوم</button>
+      <button data-renew="365" data-id="${s.id}">تجديد سنة</button>
+    </div>
     <div class="actions"><button class="secondary" data-toggle="${s.id}" data-active="${s.active?'1':'0'}">${s.active?'إخفاء':'إظهار'}</button><button class="danger" data-delete="${s.id}">حذف</button></div>`:""}
   </div></article>`;
 }
@@ -198,8 +241,7 @@ function fillForm(s){
   $("shopCategory").value=s.category||"";$("shopArea").value=s.area||"قرية العجائجة";
   $("shopImage").value=s.imageUrl||"";$("shopVideo").value=s.videoUrl||"";
   $("shopActive").checked=!!s.active;$("shopVip").checked=!!s.vip;
-  $("subscriptionEndsAt").value=dateValue(s.subscriptionEndsAt);
-  $("subscriptionDays").value="";
+  $("subscriptionEndsAt").value=dateValue(s.subscriptionEndsAt);$("subscriptionDays").value="";
   $("offerActive").checked=!!s.offerActive;$("offerTitle").value=s.offerTitle||"";
   $("offerDetails").value=s.offerDetails||"";$("offerEndsAt").value=dateValue(s.offerEndsAt);
   $("formTitle").textContent="تعديل بيانات: "+(s.name||"المحل");
@@ -214,8 +256,11 @@ function bindAdminButtons(){
     }
   });
   $("adminShops").querySelectorAll("[data-toggle]").forEach(b=>b.onclick=async()=>{
-    try{await updateDoc(doc(db,"shops",b.dataset.toggle),{active:b.dataset.active!=="1"});await loadAdmin();await loadPublic();}
-    catch(e){alert("تعذر تغيير الحالة: "+e.message);}
+    const showing=b.dataset.active!=="1";
+    try{
+      await updateDoc(doc(db,"shops",b.dataset.toggle),{active:showing,hiddenReason:showing?null:"manual"});
+      await loadAdmin();await loadPublic();
+    }catch(e){alert("تعذر تغيير الحالة: "+e.message);}
   });
   $("adminShops").querySelectorAll("[data-vip]").forEach(b=>b.onclick=async()=>{
     try{await updateDoc(doc(db,"shops",b.dataset.vip),{vip:b.dataset.value!=="1"});await loadAdmin();await loadPublic();}
@@ -224,26 +269,31 @@ function bindAdminButtons(){
   $("adminShops").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{
     const shop=allAdminShops.find(s=>s.id===b.dataset.edit);if(shop)fillForm(shop);
   });
+  $("adminShops").querySelectorAll("[data-renew]").forEach(b=>{
+    b.onclick=()=>renewSubscription(b.dataset.id,Number(b.dataset.renew));
+  });
 }
-let allAdminShops=[];
 async function loadAdmin(){
   const snap=await getDocs(collection(db,"shops"));
   allAdminShops=snap.docs.map(d=>({id:d.id,...d.data()}));
-  // Legacy records without an expiry date remain active. Expired dated subscriptions
-  // are hidden publicly; the admin is prompted to deactivate them here.
   const expired=allAdminShops.filter(s=>s.active&&isExpired(s));
+  const soon=allAdminShops.filter(s=>s.active&&!isExpired(s)&&daysUntil(s.subscriptionEndsAt)!==null&&daysUntil(s.subscriptionEndsAt)<=7);
   $("adminShops").innerHTML="<h3>المحلات المسجلة</h3>"+
-    (expired.length?`<div class="offer">يوجد ${expired.length} اشتراك منتهي. اضغط «إخفاء المنتهية» بعد مراجعتها.</div><p><button id="hideExpiredBtn" class="danger">إخفاء المحلات المنتهية</button></p>`:"")+
+    (soon.length?`<div class="warning">تنبيه: يوجد ${soon.length} محل يقترب انتهاء اشتراكه خلال 7 أيام أو أقل.</div>`:"")+
+    (expired.length?`<div class="warning">يوجد ${expired.length} اشتراك منتهٍ. هذه المحلات مخفية عن الزوار تلقائياً، ويمكنك إخفاؤها من Firestore بالضغط على الزر أدناه.</div><p><button id="hideExpiredBtn" class="danger">تسجيل إخفاء المحلات المنتهية</button></p>`:"")+
     (allAdminShops.length?`<div class="grid">${allAdminShops.map(s=>shopCard(s,true)).join("")}</div>`:"<p class='hint'>لا توجد سجلات.</p>");
   const hideBtn=$("hideExpiredBtn");
   if(hideBtn)hideBtn.onclick=async()=>{
-    if(!confirm("سيتم جعل المحلات ذات تاريخ اشتراك منتهٍ غير ظاهرة. متابعة؟"))return;
-    try{for(const s of expired)await updateDoc(doc(db,"shops",s.id),{active:false});await loadAdmin();await loadPublic();alert("تم إخفاء الاشتراكات المنتهية.");}
-    catch(e){alert("تعذر إخفاء بعض المحلات: "+e.message);}
+    if(!confirm("سيتم جعل المحلات ذات تاريخ اشتراك منتهٍ غير ظاهرة في Firestore. متابعة؟"))return;
+    try{
+      for(const s of expired)await updateDoc(doc(db,"shops",s.id),{active:false,hiddenReason:"subscription_expired"});
+      await loadAdmin();await loadPublic();alert("تم تسجيل إخفاء الاشتراكات المنتهية.");
+    }catch(e){alert("تعذر إخفاء بعض المحلات: "+e.message);}
   };
   bindAdminButtons();
 }
-$("search").addEventListener("input",render);$("category").addEventListener("change",render);
+$("search").addEventListener("input",render);
+$("category").addEventListener("change",render);
 $("adminToggle").onclick=()=>$("adminPanel").classList.toggle("hidden");
 $("loginBtn").onclick=async()=>{
   try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);}
@@ -265,8 +315,9 @@ $("shopForm").onsubmit=async e=>{
   if((imageUrl&&!validHttpUrl(imageUrl))||(videoUrl&&!validHttpUrl(videoUrl))){alert("استعمل رابطاً يبدأ بـ https:// أو http://");return;}
   const days=Number($("subscriptionDays").value);
   let endsAt=$("subscriptionEndsAt").value||null;
-  if(!editingId&&days>0&&!endsAt){const d=new Date();d.setDate(d.getDate()+days);endsAt=d.toISOString().slice(0,10);}
-  if(days>0&&editingId&&!endsAt){const d=new Date();d.setDate(d.getDate()+days);endsAt=d.toISOString().slice(0,10);}
+  if(days>0&&!endsAt){
+    const d=new Date();d.setDate(d.getDate()+days);endsAt=localDate(d);
+  }
   const save=$("saveShopBtn");save.disabled=true;
   try{
     const newImages=await uploadSelectedFiles("shopImagesFiles");
@@ -284,11 +335,13 @@ $("shopForm").onsubmit=async e=>{
     if(endsAt)data.subscriptionEndsAt=endsAt;
     if(!editingId){
       data.createdAt=new Date().toISOString();
-      if(endsAt)data.subscriptionStartedAt=new Date().toISOString().slice(0,10);
+      if(endsAt)data.subscriptionStartedAt=localDate();
       await addDoc(collection(db,"shops"),data);
     }else{
-      if(endsAt)data.subscriptionEndsAt=endsAt;
-      if(endsAt&&!existing?.subscriptionStartedAt)data.subscriptionStartedAt=new Date().toISOString().slice(0,10);
+      if(endsAt){
+        data.subscriptionEndsAt=endsAt;
+        if(!existing?.subscriptionStartedAt)data.subscriptionStartedAt=localDate();
+      }
       await updateDoc(doc(db,"shops",editingId),data);
     }
     resetForm();await loadAdmin();await loadPublic();alert(editingId?"تم حفظ التعديلات.":"تمت إضافة المحل.");
