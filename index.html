@@ -1,364 +1,139 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#100e0a">
-<meta name="description" content="دليل محلات وخدمات قرية العجائجة، بلدية جبالة، دائرة ندرومة، ولاية تلمسان.">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<title>محلات العجائجة | الدليل المحلي</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111"><meta name="description" content="دليل المحلات والمشاريع المنزلية في قرية العجائجة">
+<link rel="manifest" href="manifest.webmanifest">
+<title>محلات العجائجة</title>
 <style>
-:root{--bg:#0b0b0c;--surface:#151515;--card:#191919;--gold:#d8b15a;--gold2:#f4d88e;--muted:#aaa49a;--line:#39332a;--green:#217a4d;--red:#a83b3b}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#382b16 0,transparent 42%),var(--bg);color:#f8f5ed;font-family:Tahoma,Arial,sans-serif;line-height:1.6}
-button,input,select,textarea{font:inherit}button{cursor:pointer}
-.wrap{width:min(1120px,100% - 28px);margin:auto}
-.hero{position:relative;overflow:hidden;text-align:center;padding:38px 14px 28px;border-bottom:1px solid #5b4725;background:linear-gradient(135deg,rgba(7,7,7,.95),rgba(43,32,14,.88),rgba(7,7,7,.96))}
-.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(216,177,90,.22);border-radius:50%;width:280px;height:280px;top:-190px;right:-90px;pointer-events:none}
-.hero:after{right:auto;left:-110px;top:auto;bottom:-230px;width:350px;height:350px}
-.brand-mark{width:76px;height:76px;margin:0 auto 12px;border:2px solid var(--gold);border-radius:24px;display:grid;place-items:center;color:var(--gold2);font-size:37px;box-shadow:0 0 28px #d8b15a25,inset 0 0 18px #d8b15a18;transform:rotate(45deg)}
-.brand-mark span{transform:rotate(-45deg)}
-.hero h1{position:relative;margin:0;color:var(--gold2);font-size:clamp(27px,5vw,42px);letter-spacing:.3px;text-shadow:0 2px 18px #d8b15a35}
-.hero .tagline{margin:7px 0 0;color:#e5d8bb;font-size:15px}
-.location{display:inline-block;margin-top:13px;padding:7px 14px;border:1px solid #80632f;border-radius:30px;color:#e8d7ae;background:#17130d;font-size:12px}
-.hero-note{margin:13px 0 0;color:#c6bda9;font-size:13px}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
-input,select,textarea{background:#101010;color:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d8b15a18}
-#search{flex:1;min-width:190px}
-.btn{border:0;border-radius:11px;padding:11px 16px;font-weight:bold;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#17130b}
-.btn:disabled{opacity:.55;cursor:wait}.btn.secondary{background:#302b22;color:#eee;border:1px solid #514632}.btn.danger{background:var(--red);color:#fff}.btn.success{background:var(--green);color:#fff}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:28px 0 13px}
-.section-head h2{font-size:20px;color:var(--gold2);margin:0}.section-head p{font-size:12px;color:var(--muted);margin:0}
-.category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:13px 0 24px}
-.category-tile{min-height:105px;border:1px solid #514329;border-radius:15px;background:linear-gradient(145deg,#211b11,#141414);color:#f4e5c2;padding:13px 7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:.2s}
-.category-tile:active,.category-tile.active{border-color:var(--gold);background:linear-gradient(145deg,#493719,#1a1711);transform:translateY(-2px)}
-.category-tile .ico{font-size:27px;line-height:1.2}.category-tile b{font-size:12px;font-weight:600}
-#status{margin:8px 0 14px;color:var(--muted);font-size:13px;padding:9px 12px;border-right:2px solid var(--gold);background:#15130f;border-radius:8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:15px;padding-bottom:25px}
-.card{background:linear-gradient(160deg,#202020,#141414);border:1px solid #3b352a;border-radius:17px;overflow:hidden;position:relative;box-shadow:0 8px 22px #0005}
-.card-media{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#090909;scrollbar-width:thin}
-.card-media img{display:block;flex:0 0 100%;width:100%;height:190px;object-fit:cover;scroll-snap-align:center;background:#242424}
-.card-placeholder{height:150px;display:grid;place-items:center;color:#a78b4c;font-size:42px;background:radial-gradient(circle,#302516,#111)}
-.cardbody{padding:15px}.card h3{margin:2px 0 7px;color:var(--gold2);font-size:19px}
-.meta{color:#bdb7aa;font-size:13px;line-height:1.9}.badge{display:inline-block;background:#74551c;color:#ffe5a6;padding:4px 10px;border-radius:30px;font-size:11px;margin-bottom:7px;border:1px solid #b88d3e}
-.offer{border:1px solid #8c6725;background:#2b2417;padding:10px;border-radius:10px;margin-top:11px;line-height:1.8;color:#f1dcae;font-size:13px}
-.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.actions a,.actions button{flex:1;text-align:center;text-decoration:none;padding:10px;border-radius:10px;font-weight:bold;min-width:90px;font-size:13px}
-.call{background:#237b50;color:white}.video{background:#343943;color:white}
-.panel{background:linear-gradient(145deg,#1d1b17,#141414);border:1px solid #55462a;padding:17px;border-radius:16px;margin:25px 0}
-.panel h2{font-size:20px;color:var(--gold2);margin-top:0}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:11px}
-.formgrid input,.formgrid select,.formgrid textarea{width:100%}.wide{grid-column:1/-1}.hidden{display:none!important}
-.hint{color:var(--muted);font-size:13px;line-height:1.8}.small{font-size:12px;color:var(--muted)}
-.section-title{color:var(--gold2)}.warning{border:1px solid #a66b22;background:#332716;padding:12px;border-radius:10px;margin:12px 0;line-height:1.8}
-.adminbox{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}.history{margin-top:8px;padding:8px;background:#101010;border-radius:8px;line-height:1.8}
-label{display:block}input[type=checkbox]{width:auto;accent-color:var(--gold);margin-left:6px}
-input[type=file]{width:100%;margin-top:7px}
-hr{border:0;border-top:1px solid var(--line);width:100%}
-.empty{text-align:center;padding:28px 12px;color:var(--muted);border:1px dashed #514329;border-radius:14px}
-footer{text-align:center;color:#817b70;padding:25px 12px 35px;font-size:12px;border-top:1px solid #30291d;margin-top:22px}
-@media(min-width:700px){.hero{padding:48px 15px 35px}.category-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.category-tile{min-height:118px}.card-media img{height:205px}}
-@media(max-width:390px){.wrap{width:calc(100% - 20px)}.category-grid{gap:8px}.category-tile{min-height:95px}.category-tile b{font-size:11px}.hero .tagline{font-size:13px}}
+:root{--bg:#0d0e10;--panel:#181a1e;--gold:#d8ad52;--gold2:#f4d58b;--muted:#b8b8b8;--line:#343434}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#292219 0,#0d0e10 42%);color:#fff;font-family:Tahoma,Arial,sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:16px}header{text-align:center;padding:32px 12px 22px;border-bottom:1px solid #5c4826;background:linear-gradient(135deg,#17130e,#101114)}
+.logo{display:inline-block;border:2px solid var(--gold);padding:14px 28px;border-radius:18px;box-shadow:0 0 25px #b88a3333}
+h1{color:var(--gold2);font-size:clamp(27px,6vw,42px);margin:0 0 10px}header p{margin:0;color:#ddd;line-height:1.8}
+h2{color:var(--gold2);margin:8px 0 16px}.sub{color:var(--muted);line-height:1.8}
+.homegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}
+.cat{min-height:88px;border:1px solid #80612e;border-radius:15px;background:linear-gradient(145deg,#28231b,#17181b);color:#f5d68e;font-weight:bold;font-size:17px;box-shadow:0 5px 16px #0005}
+.cat:active,button:active{transform:scale(.98)}.cat small{display:block;color:#bbb;font-size:12px;font-weight:normal;margin-top:6px}
+@media(min-width:650px){.homegrid{grid-template-columns:repeat(3,1fr)}}
+button,input,select,textarea{font:inherit;border-radius:10px;padding:12px;border:1px solid var(--line)}
+button{cursor:pointer;background:var(--gold);color:#17130b;font-weight:bold}button.secondary{background:#303239;color:white}button.danger{background:#963d3d;color:white}
+input,select,textarea{background:#111318;color:#fff;width:100%;min-width:0}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.toolbar>*{flex:1}
+.panel{background:#17191d;border:1px solid #554326;border-radius:16px;padding:16px;margin:18px 0}
+.banner{background:linear-gradient(110deg,#2a2114,#151619);border:1px solid #80612e;border-radius:16px;padding:18px;text-align:center;line-height:1.9}
+.banner strong{color:var(--gold2)}.banner a{display:inline-block;text-decoration:none;margin-top:8px;background:#187b4b;color:white;padding:11px 18px;border-radius:10px;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden}.card img{width:100%;height:175px;object-fit:cover;background:#292929}.cardbody{padding:14px}.card h3{color:var(--gold2);margin:0 0 8px}.meta{color:#c5c5c5;font-size:14px;line-height:1.8}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.actions a,.actions button{flex:1;text-align:center;text-decoration:none;padding:10px;border-radius:9px;font-weight:bold;min-width:90px}.call{background:#16804c;color:white}.wa{background:#087c68;color:white}.fb{background:#2457a6;color:white}.vid{background:#343943;color:white}
+.badge{display:inline-block;background:#76551c;color:#ffe4a1;border:1px solid #b88d3e;border-radius:20px;padding:4px 10px;font-size:12px;margin-bottom:7px}.offer{background:#2b2417;border:1px solid #8c6725;color:#f1dcae;border-radius:10px;padding:10px;margin-top:10px;line-height:1.8}.admininfo{font-size:12px;color:#bbb;border-top:1px solid #444;margin-top:10px;padding-top:8px;line-height:1.9}.history{background:#101114;padding:8px;border-radius:8px;margin-top:6px}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.wide{grid-column:1/-1}.hidden{display:none!important}.hint{font-size:13px;color:#aaa;line-height:1.8}#status{color:#bbb;text-align:center;padding:10px}.back{margin:10px 0}footer{text-align:center;color:#888;padding:25px;font-size:12px}
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="wrap">
-    <div class="brand-mark" aria-hidden="true"><span>⌂</span></div>
-    <h1>محلات العجائجة</h1>
-    <p class="tagline">دليلك المحلي للتسوّق والخدمات</p>
-    <div class="location">قرية العجائجة · بلدية جبالة · دائرة ندرومة · ولاية تلمسان</div>
-    <p class="hero-note">كل محلات منطقتك في مكان واحد</p>
-  </div>
-</header>
+<header><div class="logo"><h1>محلات العجائجة</h1><p>دليلك المحلي للتسوّق والخدمات والمشاريع المنزلية<br>قرية العجائجة · بلدية جبالة · دائرة ندرومة · ولاية تلمسان</p></div></header>
 <main class="wrap">
-  <div class="section-head"><h2>اكتشف المحلات حسب النشاط</h2><p>اختر القسم للتصفية</p></div>
-  <section class="category-grid" id="categoryTiles" aria-label="أقسام المحلات">
-    <button class="category-tile" data-cat="مواد غذائية"><span class="ico">🛒</span><b>مواد غذائية</b></button>
-    <button class="category-tile" data-cat="ملابس"><span class="ico">👕</span><b>ملابس</b></button>
-    <button class="category-tile" data-cat="مطاعم ومقاهي"><span class="ico">☕</span><b>مطاعم ومقاهي</b></button>
-    <button class="category-tile" data-cat="حلاقة وتجميل"><span class="ico">✂️</span><b>حلاقة وتجميل</b></button>
-    <button class="category-tile" data-cat="صحة وصيدلة"><span class="ico">💊</span><b>صحة وصيدلة</b></button>
-    <button class="category-tile" data-cat="خدمات مختلفة"><span class="ico">🧰</span><b>خدمات مختلفة</b></button>
-    <button class="category-tile" data-cat="إلكترونيات"><span class="ico">📱</span><b>إلكترونيات</b></button>
-    <button class="category-tile" data-cat="حرف ومهن"><span class="ico">🔧</span><b>حرف ومهن</b></button>
-    <button class="category-tile" data-cat="أخرى"><span class="ico">🏪</span><b>أنشطة أخرى</b></button>
-  </section>
-  <div class="section-head"><h2>دليل المحلات</h2><p>تواصل مباشرة مع المحل</p></div>
-  <div class="toolbar">
-    <input id="search" placeholder="ابحث عن اسم محل أو نشاط..." aria-label="بحث">
-    <select id="category" aria-label="تصفية حسب النشاط"><option value="">كل الأنشطة</option></select>
-    <button id="adminToggle" class="btn secondary" type="button">دخول الإدارة</button>
-  </div>
-  <div id="status" role="status">جارٍ تحميل المحلات...</div>
-  <section id="shops" class="grid"></section>
-  <section id="adminPanel" class="panel hidden">
-    <h2>لوحة إدارة المحلات</h2>
-    <div id="loginBox">
-      <p class="hint">دخول المدير فقط. لا تشارك كلمة المرور مع أي شخص.</p>
-      <div class="formgrid">
-        <input id="email" type="email" placeholder="البريد الإلكتروني" autocomplete="username">
-        <input id="password" type="password" placeholder="كلمة المرور" autocomplete="current-password">
-        <button id="loginBtn" class="btn wide" type="button">تسجيل الدخول</button>
-      </div>
-    </div>
-    <div id="manageBox" class="hidden">
-      <p id="adminState" class="hint">أنت مسجل الدخول كمدير.</p>
-      <form id="shopForm">
-        <h3 class="section-title" id="formTitle">إضافة محل جديد</h3>
-        <div class="formgrid">
-          <input id="shopName" required placeholder="اسم المحل">
-          <input id="shopPhone" required placeholder="رقم الهاتف مثال 0660123456">
-          <input id="shopCategory" placeholder="النشاط: مواد غذائية، ملابس...">
-          <input id="shopArea" value="قرية العجائجة" placeholder="المنطقة">
-          <input id="shopImage" class="wide" type="url" placeholder="رابط صورة (اختياري)">
-          <input id="shopVideo" class="wide" type="url" placeholder="رابط فيديو (اختياري)">
-          <label class="wide hint">رفع صور من الهاتف (يمكن اختيار عدة صور)<input id="shopImagesFiles" type="file" accept="image/*" multiple></label>
-          <label class="wide hint">رفع فيديوهات من الهاتف (يمكن اختيار عدة فيديوهات)<input id="shopVideosFiles" type="file" accept="video/*" multiple></label>
-          <p class="wide hint">الرفع يستعمل Cloudinary المجاني ضمن حدود الخطة.</p>
-          <label class="wide hint"><input id="shopActive" type="checkbox" checked> إظهار المحل للزوار</label>
-          <hr class="wide">
-          <h3 class="wide section-title">الاشتراك والتمييز والعروض</h3>
-          <label class="hint">مدة الاشتراك بالأيام (اتركها فارغة للمحل القديم دون تاريخ انتهاء)<input id="subscriptionDays" type="number" min="1" max="3650" placeholder="مثال: 30"></label>
-          <label class="hint">تاريخ انتهاء الاشتراك<input id="subscriptionEndsAt" type="date"></label>
-          <label class="hint"><input id="shopVip" type="checkbox"> محل VIP</label>
-          <label class="hint"><input id="offerActive" type="checkbox"> تفعيل عرض للمحل</label>
-          <input id="offerTitle" placeholder="عنوان العرض">
-          <input id="offerDetails" placeholder="تفاصيل العرض">
-          <label class="hint">تاريخ انتهاء العرض<input id="offerEndsAt" type="date"></label>
-          <div class="wide actions">
-            <button id="saveShopBtn" class="btn" type="submit">إضافة المحل</button>
-            <button id="cancelEditBtn" class="btn secondary hidden" type="button">إلغاء التعديل</button>
-          </div>
-        </div>
-      </form>
-      <div class="toolbar"><button id="logoutBtn" class="btn secondary" type="button">تسجيل الخروج</button><button id="refreshAdminBtn" class="btn secondary" type="button">تحديث القائمة</button></div>
-      <div id="adminShops"></div>
-    </div>
-  </section>
-</main>
-<footer>محلات العجائجة · كل الحقوق محفوظة لصاحب الدليل</footer>
-
+<section id="home">
+<h2 style="text-align:center">اكتشف الأنشطة في منطقتك</h2>
+<p class="sub" style="text-align:center">اختر القسم لعرض المحلات والمشاريع المتاحة</p>
+<div id="homeCats" class="homegrid"></div>
+<div class="banner"><strong>هل تريد إضافة محلك أو مشروعك؟</strong><br>تواصل مع المدير لعرض نشاطك في الدليل.<br><a id="contactAdmin" target="_blank" rel="noopener">تواصل مع المدير عبر فيسبوك</a></div>
+</section>
+<section id="listing" class="hidden">
+<button class="secondary back" id="backHome">← العودة للرئيسية</button>
+<h2 id="listingTitle"></h2><p class="sub" id="listingHint"></p>
+<div class="toolbar"><input id="search" placeholder="ابحث عن محل أو نشاط..."><select id="subFilter"><option value="">كل الأنشطة الفرعية</option></select></div>
+<div id="status">جارٍ تحميل المحلات...</div><div id="shops" class="grid"></div>
+</section>
+<section class="panel" id="adminPanel">
+<div class="toolbar"><button class="secondary" id="adminToggle">دخول المدير</button></div>
+<div id="loginBox" class="hidden"><h2>دخول الإدارة</h2><div class="formgrid"><input id="email" type="email" placeholder="البريد الإلكتروني"><input id="password" type="password" placeholder="كلمة المرور"><button id="loginBtn" class="wide">تسجيل الدخول</button></div><p class="hint">الدخول مخصص للمدير فقط.</p></div>
+<div id="manageBox" class="hidden">
+<h2>لوحة الإدارة</h2><p class="hint">يمكنك إضافة السجلات وتعديلها وإخفاؤها وحذفها. لا يستطيع الزوار إضافة بيانات.</p>
+<form id="shopForm"><input id="editId" type="hidden">
+<div class="formgrid">
+<input id="shopName" required placeholder="اسم المحل أو المشروع">
+<select id="shopCategory" required></select>
+<select id="shopSubcategory"><option value="">نشاط فرعي (اختياري)</option></select>
+<input id="shopPhone" placeholder="رقم الهاتف (اختياري)">
+<input id="shopWhatsapp" placeholder="رقم واتساب مع مفتاح الدولة (اختياري)">
+<input id="shopFacebook" type="url" placeholder="رابط صفحة فيسبوك (اختياري)">
+<input id="shopArea" value="قرية العجائجة" placeholder="المنطقة">
+<input id="shopImage" type="url" placeholder="رابط صورة (اختياري)">
+<input id="shopVideo" type="url" placeholder="رابط فيديو (اختياري)">
+<textarea id="shopDescription" class="wide" rows="2" placeholder="وصف مختصر (اختياري)"></textarea>
+<label class="hint wide"><input id="shopActive" type="checkbox" checked style="width:auto"> إظهار السجل للزوار</label>
+<hr class="wide"><h3 class="wide" style="color:var(--gold2)">الاشتراك والتمييز والعروض</h3>
+<label class="hint">مدة الاشتراك بالأيام (اختياري)<input id="subscriptionDays" type="number" min="1" max="3650" placeholder="مثال: 30"></label>
+<label class="hint">تاريخ انتهاء الاشتراك<input id="subscriptionEndsAt" type="date"></label>
+<label class="hint"><input id="shopVip" type="checkbox" style="width:auto"> محل VIP</label>
+<label class="hint"><input id="offerActive" type="checkbox" style="width:auto"> تفعيل عرض</label>
+<input id="offerTitle" placeholder="عنوان العرض"><input id="offerDetails" placeholder="تفاصيل العرض">
+<label class="hint">تاريخ انتهاء العرض<input id="offerEndsAt" type="date"></label>
+<label class="hint wide">رفع صور من الهاتف (يمكن اختيار عدة صور)<input id="shopImagesFiles" type="file" accept="image/*" multiple></label>
+<label class="hint wide">رفع فيديوهات من الهاتف (يمكن اختيار عدة فيديوهات)<input id="shopVideosFiles" type="file" accept="video/*" multiple></label>
+<p class="hint wide">رفع الوسائط يتم عبر Cloudinary.</p>
+<div class="wide actions"><button type="submit" id="saveBtn">حفظ السجل</button><button type="button" class="secondary hidden" id="cancelEdit">إلغاء التعديل</button></div>
+</div></form>
+<div class="toolbar"><button id="logoutBtn" class="secondary">تسجيل الخروج</button></div><div id="adminShops"></div>
+</div></section>
+</main><footer>محلات العجائجة · دليل محلي مستقل</footer>
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import { getFirestore, collection, getDocs, addDoc, deleteDoc, doc, updateDoc, query, where, arrayUnion } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyCSdv6Cz1PcKt0p8V80RowrJigw2UmLreg",
-  authDomain: "mahalat-aladjaidja.firebaseapp.com",
-  projectId: "mahalat-aladjaidja",
-  storageBucket: "mahalat-aladjaidja.firebasestorage.app",
-  messagingSenderId: "904103089537",
-  appId: "1:904103089537:web:908443ee4cdafe84598480",
-  measurementId: "G-D7QY0D1S6D"
-};
-
-const ADMIN_UID = "9peyck1o9lhdvJJfvyyITNRiKW22";
-const CLOUDINARY_CLOUD_NAME = "jjbqfz0s";
-const CLOUDINARY_UPLOAD_PRESET = "mahalat_upload";
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-const $ = id => document.getElementById(id);
-let allShops = [], allAdminShops = [], isAdmin = false, editingId = null;
-
-function safeText(value=""){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function validHttpUrl(value){try{const u=new URL(value);return u.protocol==="https:"||u.protocol==="http:";}catch{return false;}}
-function dateValue(v){if(!v)return "";const d=new Date(v);return isNaN(d)?String(v).slice(0,10):d.toISOString().slice(0,10);}
-function localDate(d=new Date()){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;}
-function daysUntil(date){if(!date)return null;const a=new Date(localDate()+"T12:00:00"),b=new Date(date+"T12:00:00");return Math.ceil((b-a)/86400000);}
-function isExpired(s){return !!s.subscriptionEndsAt && new Date(s.subscriptionEndsAt+"T23:59:59") < new Date();}
-function offerIsLive(s){return !!s.offerActive && !!s.offerTitle && (!s.offerEndsAt || new Date(s.offerEndsAt+"T23:59:59") >= new Date());}
-
-async function uploadToCloudinary(file){
-  const resourceType=file.type.startsWith("video/")?"video":"image";
-  const endpoint=`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/${resourceType}/upload`;
-  const body=new FormData();body.append("file",file);body.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);body.append("folder","mahalat");
-  const response=await fetch(endpoint,{method:"POST",body});const result=await response.json();
-  if(!response.ok||!result.secure_url)throw new Error(result.error?.message||"فشل رفع أحد الملفات إلى Cloudinary");
-  return result.secure_url;
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {getFirestore,collection,getDocs,addDoc,deleteDoc,doc,updateDoc,query,where,arrayUnion} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyCSdv6Cz1PcKt0p8V80RowrJigw2UmLreg",authDomain:"mahalat-aladjaidja.firebaseapp.com",projectId:"mahalat-aladjaidja",storageBucket:"mahalat-aladjaidja.firebasestorage.app",messagingSenderId:"904103089537",appId:"1:904103089537:web:908443ee4cdafe84598480",measurementId:"G-D7QY0D1S6D"};
+const ADMIN_UID="9peyck1o9lhdvJJfvyyITNRiKW22";
+const CLOUDINARY_CLOUD_NAME="jjbqfz0s", CLOUDINARY_UPLOAD_PRESET="mahalat_upload";
+const FACEBOOK_ADMIN="https://www.facebook.com/profile.php?id=61597404720277";
+const CATS=[
+["barber","حلاقة وتجميل","💇"],["food","مطاعم ومقاهي","☕"],["clothes","ملابس وأحذية","👕"],["building","مواد البناء","🧱"],["groceries","مواد غذائية","🛒"],["pharmacy","صيدليات","💊"],["services","خدمات مختلفة","🛠️"],["produce","خضر وفواكه","🥬"],["electronics","أجهزة إلكترونية","📱"],["sweets","حلويات ومخابز","🍰"],["delivery","نقل وتوصيل","🚚"],["home","مشاريع منزلية","🏠"]];
+const HOME_SUBS=["حلويات ومأكولات منزلية","خياطة وتطريز","هدايا وصناعات يدوية","عطور ومستحضرات تجميل","أطباق تقليدية ومناسبات","أشغال يدوية وإبداعية"];
+const LEGACY={"مواد غذائية":"groceries","ملابس":"clothes","ملابس وأحذية":"clothes","مطاعم ومقاهي":"food","حلاقة وتجميل":"barber","صحة وصيدلة":"pharmacy","صيدليات":"pharmacy","خدمات مختلفة":"services","إلكترونيات":"electronics","حرف ومهن":"services","أخرى":"services","خضر وفواكه":"produce","مواد البناء":"building","حلويات ومخابز":"sweets","نقل وتوصيل":"delivery"};
+const $=id=>document.getElementById(id), app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+let all=[],activeCat=null,isAdmin=false,adminDocs=[];
+const catName=id=>CATS.find(c=>c[0]===id)?.[1]||id||"";
+function esc(v=""){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function url(v){try{let u=new URL(v);return ["https:","http:"].includes(u.protocol)?u.href:""}catch{return""}}
+function normalized(s){let c=s.categoryId||LEGACY[s.category]||s.category||"services";return {...s,categoryId:c,category:catName(c)}}
+function today(){let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+function dateOnly(v){if(!v)return "";let d=new Date(v);return isNaN(d)?String(v).slice(0,10):d.toISOString().slice(0,10)}
+function expired(s){return !!s.subscriptionEndsAt&&new Date(s.subscriptionEndsAt+"T23:59:59")<new Date()}
+function liveOffer(s){return !!s.offerActive&&!!s.offerTitle&&(!s.offerEndsAt||new Date(s.offerEndsAt+"T23:59:59")>=new Date())}
+function daysLeft(v){if(!v)return null;return Math.ceil((new Date(v+"T12:00:00")-new Date(today()+"T12:00:00"))/86400000)}
+async function uploadFile(file){let type=file.type.startsWith("video/")?"video":"image",body=new FormData();body.append("file",file);body.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);body.append("folder","mahalat");let r=await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/${type}/upload`,{method:"POST",body}),j=await r.json();if(!r.ok||!j.secure_url)throw new Error(j.error?.message||"فشل رفع ملف إلى Cloudinary");return j.secure_url}
+async function uploadMany(id){let files=[...($(id).files||[])],out=[];for(let i=0;i<files.length;i++){ $("status").textContent=`جارٍ رفع الملف ${i+1} من ${files.length}...`;out.push(await uploadFile(files[i]));}return out}
+function catButtons(){ $("homeCats").innerHTML=CATS.map(c=>`<button class="cat" data-cat="${c[0]}">${c[2]} ${c[1]}<small>${c[0]==="home"?"ستة أنشطة منزلية": "عرض المحلات والخدمات"}</small></button>`).join("");$("homeCats").querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>openCategory(b.dataset.cat));}
+function card(s,admin=false){
+let images=[...(Array.isArray(s.imageUrls)?s.imageUrls:[]),url(s.imageUrl)].filter(Boolean),videos=[...(Array.isArray(s.videoUrls)?s.videoUrls:[]),url(s.videoUrl)].filter(Boolean),phone=String(s.phone||"").replace(/[^0-9+]/g,""),wa=String(s.whatsapp||"").replace(/\D/g,""),fb=url(s.facebookUrl);
+let media=images.length?`<div>${[...new Set(images)].map(x=>`<img loading="lazy" src="${esc(x)}" alt="${esc(s.name)}">`).join("")}</div>`:"";
+let contacts=`${phone?`<a class="call" href="tel:${esc(phone)}">اتصال</a>`:""}${wa?`<a class="wa" target="_blank" rel="noopener" href="https://wa.me/${esc(wa)}">واتساب</a>`:""}${fb?`<a class="fb" target="_blank" rel="noopener" href="${esc(fb)}">فيسبوك</a>`:""}`;
+let vip=s.vip?'<span class="badge">★ محل مميز VIP</span>':"",offer=liveOffer(s)?`<div class="offer"><b>عرض خاص: ${esc(s.offerTitle)}</b><br>${esc(s.offerDetails||"")}${s.offerEndsAt?`<br>ينتهي: ${esc(s.offerEndsAt)}`:""}</div>`:"";
+let videoLinks=[...new Set(videos)].map((v,i)=>`<a class="vid" target="_blank" rel="noopener" href="${esc(v)}">مشاهدة الفيديو ${i+1}</a>`).join("");
+let remain=daysLeft(s.subscriptionEndsAt),adminInfo=admin?`<div class="admininfo">الاشتراك: ${s.subscriptionEndsAt?`ينتهي ${esc(s.subscriptionEndsAt)}`:"دون تاريخ انتهاء"}${expired(s)?" · منتهي":""}${remain!==null&&!expired(s)&&remain<=7?`<br><b style="color:#ffc36b">تنبيه: بقي ${Math.max(0,remain)} يوم</b>`:""}<br>الحالة: ${s.active?"ظاهر":"مخفي"}${Array.isArray(s.renewalHistory)&&s.renewalHistory.length?`<div class="history"><b>سجل التجديدات:</b><br>${s.renewalHistory.slice(-6).reverse().map(r=>`${esc(r.date)} — ${r.days} يوم — ينتهي ${esc(r.newEnd)}`).join("<br>")}</div>`:""}</div>`:"";
+return `<article class="card">${media}<div class="cardbody">${vip}<h3>${esc(s.name)}</h3><div class="meta">${esc(s.category)}${s.subcategory?" · "+esc(s.subcategory):""}<br>${esc(s.area||"قرية العجائجة")}<br>${esc(s.description||"")}</div>${offer}<div class="actions">${contacts}${videoLinks}</div>${adminInfo}${admin?`<div class="actions"><button class="secondary" data-edit="${s.id}">تعديل</button><button class="secondary" data-vip="${s.id}" data-val="${s.vip?'1':'0'}">${s.vip?'إلغاء VIP':'تفعيل VIP'}</button></div><div class="actions"><button class="secondary" data-renew="30" data-id="${s.id}">تجديد 30 يوم</button><button class="secondary" data-renew="90" data-id="${s.id}">تجديد 90 يوم</button><button class="secondary" data-renew="365" data-id="${s.id}">تجديد سنة</button></div><div class="actions"><button class="secondary" data-active="${s.id}" data-val="${s.active?'1':'0'}">${s.active?'إخفاء':'إظهار'}</button><button class="danger" data-del="${s.id}">حذف</button></div>`:""}</div></article>`
 }
-
-async function uploadSelectedFiles(inputId){
-  const files=[...($(inputId).files||[])],urls=[];
-  for(let i=0;i<files.length;i++){$("status").textContent=`جارٍ رفع الملف ${i+1} من ${files.length}...`;urls.push(await uploadToCloudinary(files[i]));}
-  return urls;
-}
-
-function shopCard(s,admin=false){
-  const images=[...(Array.isArray(s.imageUrls)?s.imageUrls:[]),...(validHttpUrl(s.imageUrl||"")?[s.imageUrl]:[])];
-  const videos=[...(Array.isArray(s.videoUrls)?s.videoUrls:[]),...(validHttpUrl(s.videoUrl||"")?[s.videoUrl]:[])];
-  const uniqueImages=[...new Set(images.filter(validHttpUrl))];
-  const image=uniqueImages.length?`<div class="card-media">${uniqueImages.map(u=>`<img loading="lazy" src="${safeText(u)}" alt="صورة ${safeText(s.name)}" onerror="this.style.display='none'">`).join("")}</div>`:`<div class="card-placeholder" aria-label="لا توجد صورة">⌂</div>`;
-  const video=[...new Set(videos.filter(validHttpUrl))].map((u,i)=>`<a class="video" target="_blank" rel="noopener noreferrer" href="${safeText(u)}">مشاهدة الفيديو ${videos.length>1?i+1:""}</a>`).join("");
-  const vip=s.vip?'<span class="badge">★ محل مميز VIP</span>':"";
-  const offer=offerIsLive(s)?`<div class="offer"><b>عرض خاص: ${safeText(s.offerTitle)}</b><br>${safeText(s.offerDetails||"")}${s.offerEndsAt?`<br><span class="small">ينتهي: ${safeText(s.offerEndsAt)}</span>`:""}</div>`:"";
-  const remaining=daysUntil(s.subscriptionEndsAt);
-  const adminInfo=admin?`<div class="adminbox small">الاشتراك: ${s.subscriptionEndsAt?"ينتهي "+safeText(s.subscriptionEndsAt):"دون تاريخ انتهاء"} ${isExpired(s)?" · منتهي":""}
-    ${remaining!==null&&!isExpired(s)&&remaining<=7?`<br><b style="color:#ffc36b">تنبيه: بقي ${Math.max(0,remaining)} يوم على انتهاء الاشتراك</b>`:""}
-    <br>الحالة: ${s.active?"ظاهر":"مخفي"}${s.hiddenReason==="manual"?" · إخفاء يدوي":s.hiddenReason==="subscription_expired"?" · إخفاء بسبب انتهاء الاشتراك":""}
-    ${Array.isArray(s.renewalHistory)&&s.renewalHistory.length?`<div class="history"><b>آخر التجديدات:</b><br>${s.renewalHistory.slice(-5).reverse().map(r=>`${safeText(r.date)} — ${r.days} يوم — ينتهي ${safeText(r.newEnd)}`).join("<br>")}</div>`:""}
-  </div>`:"";
-  const phone=String(s.phone||"").replace(/[^0-9+]/g,"");
-  return `<article class="card">${image}<div class="cardbody">${vip}<h3>${safeText(s.name||"محل")}</h3>
-    <div class="meta">${safeText(s.category||"")}${s.category?" · ":""}${safeText(s.area||"قرية العجائجة")}<br>${safeText(s.phone||"")}</div>
-    ${offer}<div class="actions"><a class="call" href="tel:${safeText(phone)}">اتصال بالمحل</a>${video}</div>${adminInfo}
-    ${admin?`<div class="actions"><button class="btn" data-edit="${s.id}">تعديل</button><button class="btn secondary" data-vip="${s.id}" data-value="${s.vip?'1':'0'}">${s.vip?"إلغاء VIP":"تفعيل VIP"}</button></div>
-    <div class="actions"><button class="btn secondary" data-renew="30" data-id="${s.id}">تجديد 30 يوم</button><button class="btn secondary" data-renew="90" data-id="${s.id}">تجديد 90 يوم</button><button class="btn secondary" data-renew="365" data-id="${s.id}">تجديد سنة</button></div>
-    <div class="actions"><button class="btn secondary" data-toggle="${s.id}" data-active="${s.active?'1':'0'}">${s.active?"إخفاء":"إظهار"}</button><button class="btn danger" data-delete="${s.id}">حذف</button></div>`:""}
-  </div></article>`;
-}
-
-function render(){
-  const term=$("search").value.trim().toLowerCase(),cat=$("category").value;
-  const filtered=allShops.filter(s=>!isExpired(s)&&(!term||[s.name,s.category,s.area].join(" ").toLowerCase().includes(term))&&(!cat||s.category===cat));
-  $("shops").innerHTML=filtered.length?filtered.map(s=>shopCard(s)).join(""):'<div class="empty">لا توجد محلات مطابقة حالياً.</div>';
-  const cats=[...new Set(allShops.filter(s=>!isExpired(s)).map(s=>s.category).filter(Boolean))].sort();
-  const current=$("category").value;
-  $("category").innerHTML='<option value="">كل الأنشطة</option>'+cats.map(c=>`<option value="${safeText(c)}">${safeText(c)}</option>`).join("");
-  $("category").value=cats.includes(current)?current:"";
-  document.querySelectorAll("[data-cat]").forEach(b=>b.classList.toggle("active",b.dataset.cat=== $("category").value));
-}
-
-async function loadPublic(){
-  $("status").textContent="جارٍ تحميل المحلات...";
-  try{
-    const snap=await getDocs(query(collection(db,"shops"),where("active","==",true)));
-    allShops=snap.docs.map(d=>({id:d.id,...d.data()}));render();
-    const count=allShops.filter(s=>!isExpired(s)).length;
-    $("status").textContent=count?`عدد المحلات المتاحة: ${count}`:"لا توجد محلات متاحة حالياً.";
-  }catch(e){$("status").textContent="تعذر تحميل المحلات. تحقق من الإنترنت وقواعد Firestore.";console.error(e);}
-}
-
-function resetForm(){
-  editingId=null;$("shopForm").reset();$("shopArea").value="قرية العجائجة";$("shopActive").checked=true;
-  $("formTitle").textContent="إضافة محل جديد";$("saveShopBtn").textContent="إضافة المحل";$("cancelEditBtn").classList.add("hidden");
-  $("shopImagesFiles").value="";$("shopVideosFiles").value="";
-}
-
-function fillForm(s){
-  editingId=s.id;$("shopName").value=s.name||"";$("shopPhone").value=s.phone||"";
-  $("shopCategory").value=s.category||"";$("shopArea").value=s.area||"قرية العجائجة";
-  $("shopImage").value=s.imageUrl||"";$("shopVideo").value=s.videoUrl||"";
-  $("shopActive").checked=!!s.active;$("shopVip").checked=!!s.vip;
-  $("subscriptionEndsAt").value=dateValue(s.subscriptionEndsAt);$("subscriptionDays").value="";
-  $("offerActive").checked=!!s.offerActive;$("offerTitle").value=s.offerTitle||"";
-  $("offerDetails").value=s.offerDetails||"";$("offerEndsAt").value=dateValue(s.offerEndsAt);
-  $("formTitle").textContent="تعديل بيانات: "+(s.name||"المحل");
-  $("saveShopBtn").textContent="حفظ التعديلات";$("cancelEditBtn").classList.remove("hidden");
-  $("shopForm").scrollIntoView({behavior:"smooth",block:"start"});
-}
-
-async function renewSubscription(id,days){
-  const shop=allAdminShops.find(s=>s.id===id);if(!shop)return;
-  const today=localDate(),oldEnd=shop.subscriptionEndsAt||today,base=oldEnd>today?oldEnd:today;
-  const d=new Date(base+"T12:00:00");d.setDate(d.getDate()+days);const newEnd=localDate(d);
-  const label=days===365?"سنة":`${days} يوماً`;
-  if(!confirm(`تجديد اشتراك "${shop.name}" لمدة ${label}؟\nتاريخ الانتهاء الجديد: ${newEnd}`))return;
-  try{
-    const update={subscriptionEndsAt:newEnd,subscriptionStartedAt:shop.subscriptionStartedAt||today,renewalHistory:arrayUnion({date:today,days,newEnd})};
-    if(shop.hiddenReason==="subscription_expired"){update.active=true;update.hiddenReason=null;}
-    await updateDoc(doc(db,"shops",id),update);await loadAdmin();await loadPublic();alert("تم تجديد الاشتراك بنجاح.");
-  }catch(e){alert("تعذر التجديد: "+e.message);}
-}
-
-function bindAdminButtons(){
-  $("adminShops").querySelectorAll("[data-delete]").forEach(b=>b.onclick=async()=>{
-    if(confirm("هل تريد حذف هذا المحل نهائياً؟ لا يمكن التراجع عن الحذف.")){
-      try{await deleteDoc(doc(db,"shops",b.dataset.delete));await loadAdmin();await loadPublic();}
-      catch(e){alert("تعذر الحذف: "+e.message);}
-    }
-  });
-  $("adminShops").querySelectorAll("[data-toggle]").forEach(b=>b.onclick=async()=>{
-    const showing=b.dataset.active!=="1";
-    try{await updateDoc(doc(db,"shops",b.dataset.toggle),{active:showing,hiddenReason:showing?null:"manual"});await loadAdmin();await loadPublic();}
-    catch(e){alert("تعذر تغيير الحالة: "+e.message);}
-  });
-  $("adminShops").querySelectorAll("[data-vip]").forEach(b=>b.onclick=async()=>{
-    try{await updateDoc(doc(db,"shops",b.dataset.vip),{vip:b.dataset.value!=="1"});await loadAdmin();await loadPublic();}
-    catch(e){alert("تعذر تحديث VIP: "+e.message);}
-  });
-  $("adminShops").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{const shop=allAdminShops.find(s=>s.id===b.dataset.edit);if(shop)fillForm(shop);});
-  $("adminShops").querySelectorAll("[data-renew]").forEach(b=>b.onclick=()=>renewSubscription(b.dataset.id,Number(b.dataset.renew)));
-}
-
-async function loadAdmin(){
-  const snap=await getDocs(collection(db,"shops"));allAdminShops=snap.docs.map(d=>({id:d.id,...d.data()}));
-  const expired=allAdminShops.filter(s=>s.active&&isExpired(s));
-  const soon=allAdminShops.filter(s=>s.active&&!isExpired(s)&&daysUntil(s.subscriptionEndsAt)!==null&&daysUntil(s.subscriptionEndsAt)<=7);
-  $("adminShops").innerHTML="<h3>المحلات المسجلة</h3>"+
-    (soon.length?`<div class="warning">تنبيه: يوجد ${soon.length} محل يقترب انتهاء اشتراكه خلال 7 أيام أو أقل.</div>`:"")+
-    (expired.length?`<div class="warning">يوجد ${expired.length} اشتراك منتهٍ. هذه المحلات لا تظهر للزوار تلقائياً.</div><p><button id="hideExpiredBtn" class="btn danger">تسجيل إخفاء المحلات المنتهية</button></p>`:"")+
-    (allAdminShops.length?`<div class="grid">${allAdminShops.map(s=>shopCard(s,true)).join("")}</div>`:'<p class="hint">لا توجد سجلات.</p>');
-  const hideBtn=$("hideExpiredBtn");
-  if(hideBtn)hideBtn.onclick=async()=>{
-    if(!confirm("سيتم جعل المحلات ذات تاريخ اشتراك منتهٍ غير ظاهرة في Firestore. متابعة؟"))return;
-    try{for(const s of expired)await updateDoc(doc(db,"shops",s.id),{active:false,hiddenReason:"subscription_expired"});await loadAdmin();await loadPublic();alert("تم تسجيل إخفاء الاشتراكات المنتهية.");}
-    catch(e){alert("تعذر إخفاء بعض المحلات: "+e.message);}
-  };
-  bindAdminButtons();
-}
-
-$("search").addEventListener("input",render);
-$("category").addEventListener("change",render);
-$("categoryTiles").addEventListener("click",e=>{
-  const btn=e.target.closest("[data-cat]");if(!btn)return;
-  $("category").value=$("category").value===btn.dataset.cat?"":btn.dataset.cat;
-  render();$("shops").scrollIntoView({behavior:"smooth",block:"start"});
-});
-$("adminToggle").onclick=()=>$("adminPanel").classList.toggle("hidden");
-$("loginBtn").onclick=async()=>{
-  try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);}
-  catch(e){alert("تعذر تسجيل الدخول: "+e.message);}
-};
+async function loadPublic(){ $("status").textContent="جارٍ تحميل البيانات...";try{let snap=await getDocs(query(collection(db,"shops"),where("active","==",true)));all=snap.docs.map(d=>normalized({id:d.id,...d.data()})).filter(s=>!expired(s)).sort((a,b)=>Number(!!b.vip)-Number(!!a.vip));renderListing();$("status").textContent=all.length?`عدد السجلات المتاحة: ${all.length}`:"لم تتم إضافة سجلات بعد."; }catch(e){$("status").textContent="تعذر تحميل البيانات. تحقق من الإنترنت وقواعد Firestore.";console.error(e)}}
+function openCategory(id){activeCat=id;$("home").classList.add("hidden");$("listing").classList.remove("hidden");$("listingTitle").textContent=catName(id);$("listingHint").textContent=id==="home"?"مشاريع وأعمال منزلية في قرية العجائجة":"المحلات والخدمات المسجلة ضمن هذا القسم";$("search").value="";let subs=id==="home"?HOME_SUBS:[];$("subFilter").innerHTML='<option value="">كل الأنشطة الفرعية</option>'+subs.map(x=>`<option>${esc(x)}</option>`).join("");renderListing();window.scrollTo(0,0)}
+function renderListing(){if(!activeCat)return;let term=$("search").value.trim().toLowerCase(),sub=$("subFilter").value;let list=all.filter(s=>s.categoryId===activeCat&&(!sub||s.subcategory===sub)&&(!term||[s.name,s.category,s.subcategory,s.area,s.description].join(" ").toLowerCase().includes(term)));$("shops").innerHTML=list.length?list.map(s=>card(s)).join(""):"<p class='hint'>لا توجد نتائج في هذا القسم حالياً.</p>";}
+$("backHome").onclick=()=>{$("listing").classList.add("hidden");$("home").classList.remove("hidden");activeCat=null;window.scrollTo(0,0)};
+$("search").oninput=renderListing;$("subFilter").onchange=renderListing;
+$("contactAdmin").href=FACEBOOK_ADMIN;catButtons();
+$("shopCategory").innerHTML=CATS.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join("");
+function updateSubs(){let home=$("shopCategory").value==="home";$("shopSubcategory").innerHTML='<option value="">نشاط فرعي (اختياري)</option>'+(home?HOME_SUBS:[]).map(s=>`<option>${esc(s)}</option>`).join("");}
+$("shopCategory").onchange=updateSubs;updateSubs();
+$("adminToggle").onclick=()=>{$("loginBox").classList.toggle("hidden");if(isAdmin)$("manageBox").classList.toggle("hidden")};
+$("loginBtn").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}catch(e){alert("تعذر تسجيل الدخول. تحقق من البريد وكلمة المرور.")}};
 $("logoutBtn").onclick=()=>signOut(auth);
-$("refreshAdminBtn").onclick=async()=>{await loadAdmin();await loadPublic();};
-$("cancelEditBtn").onclick=resetForm;
-
-onAuthStateChanged(auth,async user=>{
-  isAdmin=!!user&&user.uid===ADMIN_UID;
-  $("loginBox").classList.toggle("hidden",isAdmin);$("manageBox").classList.toggle("hidden",!isAdmin);
-  if(user&&!isAdmin){alert("هذا الحساب ليس حساب المدير المصرح به.");await signOut(auth);return;}
-  if(isAdmin)await loadAdmin();
-});
-
-$("shopForm").onsubmit=async e=>{
-  e.preventDefault();if(!isAdmin)return;
-  const phone=$("shopPhone").value.trim(),imageUrl=$("shopImage").value.trim(),videoUrl=$("shopVideo").value.trim();
-  if(!/^[0-9+()\-\s]{8,20}$/.test(phone)){alert("تحقق من رقم الهاتف.");return;}
-  if((imageUrl&&!validHttpUrl(imageUrl))||(videoUrl&&!validHttpUrl(videoUrl))){alert("استعمل رابطاً يبدأ بـ https:// أو http://");return;}
-  const days=Number($("subscriptionDays").value);let endsAt=$("subscriptionEndsAt").value||null;
-  if(days>0&&!endsAt){const d=new Date();d.setDate(d.getDate()+days);endsAt=localDate(d);}
-  const save=$("saveShopBtn");save.disabled=true;
-  try{
-    const newImages=await uploadSelectedFiles("shopImagesFiles"),newVideos=await uploadSelectedFiles("shopVideosFiles");
-    const existing=editingId?allAdminShops.find(s=>s.id===editingId):null;
-    const data={
-      name:$("shopName").value.trim(),phone,category:$("shopCategory").value.trim(),
-      area:$("shopArea").value.trim()||"قرية العجائجة",imageUrl,videoUrl,
-      imageUrls:[...(existing?.imageUrls||[]),...newImages],videoUrls:[...(existing?.videoUrls||[]),...newVideos],
-      active:$("shopActive").checked,vip:$("shopVip").checked,
-      offerActive:$("offerActive").checked,offerTitle:$("offerTitle").value.trim(),
-      offerDetails:$("offerDetails").value.trim(),offerEndsAt:$("offerEndsAt").value||null
-    };
-    if(endsAt)data.subscriptionEndsAt=endsAt;
-    if(!editingId){data.createdAt=new Date().toISOString();if(endsAt)data.subscriptionStartedAt=localDate();await addDoc(collection(db,"shops"),data);}
-    else{if(endsAt){data.subscriptionEndsAt=endsAt;if(!existing?.subscriptionStartedAt)data.subscriptionStartedAt=localDate();}await updateDoc(doc(db,"shops",editingId),data);}
-    const wasEditing=!!editingId;resetForm();await loadAdmin();await loadPublic();alert(wasEditing?"تم حفظ التعديلات.":"تمت إضافة المحل.");
-  }catch(err){alert("لم يتم الحفظ أو رفع الملفات: "+err.message);}
-  finally{save.disabled=false;}
-};
-
+onAuthStateChanged(auth,async user=>{isAdmin=!!user&&user.uid===ADMIN_UID;$("loginBox").classList.toggle("hidden",isAdmin);$("manageBox").classList.toggle("hidden",!isAdmin);if(user&&!isAdmin){alert("هذا الحساب غير مخوّل للإدارة.");await signOut(auth);return}if(isAdmin)await loadAdmin()});
+function clearForm(){$("shopForm").reset();$("editId").value="";$("shopArea").value="قرية العجائجة";$("shopActive").checked=true;$("saveBtn").textContent="حفظ السجل";$("cancelEdit").classList.add("hidden");$("shopImagesFiles").value="";$("shopVideosFiles").value=""}
+$("cancelEdit").onclick=clearForm;
+$("shopForm").onsubmit=async e=>{e.preventDefault();if(!isAdmin)return;let phone=$("shopPhone").value.trim(),wa=$("shopWhatsapp").value.trim(),fb=$("shopFacebook").value.trim();if(!phone&&!wa&&!fb){alert("أدخل وسيلة تواصل واحدة على الأقل.");return}if(fb&&!url(fb)){alert("رابط فيسبوك غير صحيح.");return}
+let save=$("saveBtn");save.disabled=true;try{let id=$("editId").value,old=adminDocs.find(x=>x.id===id),newImages=await uploadMany("shopImagesFiles"),newVideos=await uploadMany("shopVideosFiles"),days=Number($("subscriptionDays").value),end=$("subscriptionEndsAt").value||null;if(days>0&&!end){let d=new Date();d.setDate(d.getDate()+days);end=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+let data={name:$("shopName").value.trim(),categoryId:$("shopCategory").value,category:catName($("shopCategory").value),subcategory:$("shopSubcategory").value,phone,whatsapp:wa.replace(/\D/g,""),facebookUrl:fb,area:$("shopArea").value.trim()||"قرية العجائجة",imageUrl:$("shopImage").value.trim(),videoUrl:$("shopVideo").value.trim(),imageUrls:[...(old?.imageUrls||[]),...newImages],videoUrls:[...(old?.videoUrls||[]),...newVideos],description:$("shopDescription").value.trim(),active:$("shopActive").checked,vip:$("shopVip").checked,offerActive:$("offerActive").checked,offerTitle:$("offerTitle").value.trim(),offerDetails:$("offerDetails").value.trim(),offerEndsAt:$("offerEndsAt").value||null,updatedAt:new Date().toISOString()};
+if(data.imageUrl&&!url(data.imageUrl)||data.videoUrl&&!url(data.videoUrl))throw new Error("تحقق من روابط الصور والفيديو.");if(end)data.subscriptionEndsAt=end;
+if(id){if(end&&!old?.subscriptionStartedAt)data.subscriptionStartedAt=today();await updateDoc(doc(db,"shops",id),data)}else{data.createdAt=new Date().toISOString();if(end){data.subscriptionStartedAt=today();data.renewalHistory=[{date:today(),days:days||null,newEnd:end}]};await addDoc(collection(db,"shops"),data)}clearForm();await loadAdmin();await loadPublic();alert(id?"تم تحديث السجل.":"تمت إضافة السجل.")
+}catch(err){alert("تعذر الحفظ أو رفع الملفات: "+err.message)}finally{save.disabled=false}};
+async function renew(id,days){let shop=adminDocs.find(x=>x.id===id);if(!shop)return;let base=shop.subscriptionEndsAt&&shop.subscriptionEndsAt>today()?shop.subscriptionEndsAt:today(),d=new Date(base+"T12:00:00");d.setDate(d.getDate()+days);let end=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;if(!confirm(`تجديد اشتراك ${shop.name} لمدة ${days} يوم؟ تاريخ الانتهاء: ${end}`))return;let update={subscriptionEndsAt:end,subscriptionStartedAt:shop.subscriptionStartedAt||today(),renewalHistory:arrayUnion({date:today(),days,newEnd:end})};if(shop.hiddenReason==="subscription_expired"){update.active=true;update.hiddenReason=null}await updateDoc(doc(db,"shops",id),update);await loadAdmin();await loadPublic();alert("تم التجديد بنجاح")}
+async function loadAdmin(){let snap=await getDocs(collection(db,"shops"));adminDocs=snap.docs.map(d=>normalized({id:d.id,...d.data()}));let expiredDocs=adminDocs.filter(s=>s.active&&expired(s)),soon=adminDocs.filter(s=>s.active&&!expired(s)&&daysLeft(s.subscriptionEndsAt)!==null&&daysLeft(s.subscriptionEndsAt)<=7);$("adminShops").innerHTML="<h3>كل السجلات</h3>"+(soon.length?`<p class="offer">تنبيه: ${soon.length} اشتراك يقترب من الانتهاء خلال 7 أيام.</p>`:"")+(expiredDocs.length?`<p class="offer">يوجد ${expiredDocs.length} اشتراك منتهٍ. <button id="hideExpired">إخفاء المنتهي</button></p>`:"")+(adminDocs.length?`<div class="grid">${adminDocs.map(s=>card(s,true)).join("")}</div>`:"<p class='hint'>لا توجد سجلات.</p>");$("adminShops").querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{if(confirm("حذف هذا السجل نهائياً؟")){await deleteDoc(doc(db,"shops",b.dataset.del));await loadAdmin();await loadPublic()}});$("adminShops").querySelectorAll("[data-active]").forEach(b=>b.onclick=async()=>{let active=b.dataset.val!=="1";await updateDoc(doc(db,"shops",b.dataset.active),{active,hiddenReason:active?null:"manual"});await loadAdmin();await loadPublic()});$("adminShops").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{let x=adminDocs.find(s=>s.id===b.dataset.edit);if(!x)return;$("editId").value=x.id;$("shopName").value=x.name||"";$("shopCategory").value=x.categoryId||"services";updateSubs();$("shopSubcategory").value=x.subcategory||"";$("shopPhone").value=x.phone||"";$("shopWhatsapp").value=x.whatsapp||"";$("shopFacebook").value=x.facebookUrl||"";$("shopArea").value=x.area||"قرية العجائجة";$("shopImage").value=x.imageUrl||"";$("shopVideo").value=x.videoUrl||"";$("shopDescription").value=x.description||"";$("shopActive").checked=!!x.active;$("shopVip").checked=!!x.vip;$("subscriptionEndsAt").value=dateOnly(x.subscriptionEndsAt);$("subscriptionDays").value="";$("offerActive").checked=!!x.offerActive;$("offerTitle").value=x.offerTitle||"";$("offerDetails").value=x.offerDetails||"";$("offerEndsAt").value=dateOnly(x.offerEndsAt);$("saveBtn").textContent="حفظ التعديلات";$("cancelEdit").classList.remove("hidden");$("manageBox").scrollIntoView({behavior:"smooth"})});$("adminShops").querySelectorAll("[data-vip]").forEach(b=>b.onclick=async()=>{await updateDoc(doc(db,"shops",b.dataset.vip),{vip:b.dataset.val!=="1"});await loadAdmin();await loadPublic()});$("adminShops").querySelectorAll("[data-renew]").forEach(b=>b.onclick=()=>renew(b.dataset.id,Number(b.dataset.renew)));let hb=$("hideExpired");if(hb)hb.onclick=async()=>{if(!confirm("إخفاء جميع السجلات المنتهية؟"))return;for(let x of expiredDocs)await updateDoc(doc(db,"shops",x.id),{active:false,hiddenReason:"subscription_expired"});await loadAdmin();await loadPublic()}}
 loadPublic();
-</script>
-
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js')
-      .catch(error => console.error('Service Worker:', error));
-  });
-}
-</script>
-</body>
-</html>
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script></body></html>

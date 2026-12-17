@@ -1,54 +1,25 @@
 {
-  "id": "./",
   "name": "محلات العجائجة",
-  "short_name": "محلات العجائجة",
-  "description": "دليلك المحلي للتسوّق والخدمات في قرية العجائجة، بلدية جبالة، دائرة ندرومة، ولاية تلمسان.",
-  "lang": "ar-DZ",
-  "dir": "rtl",
-  "start_url": "./?source=pwa",
+  "short_name": "العجائجة",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#100E0A",
-  "theme_color": "#100E0A",
-  "categories": [
-    "shopping",
-    "business",
-    "lifestyle"
-  ],
+  "background_color": "#0d0e10",
+  "theme_color": "#111111",
+  "lang": "ar",
+  "dir": "rtl",
   "icons": [
     {
-      "src": "./app-192.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./app-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./app-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "./apple-touch-icon.png",
-      "sizes": "180x180",
-      "type": "image/png"
-    },
-    {
-      "src": "./app-96.png",
-      "sizes": "96x96",
-      "type": "image/png"
-    },
-    {
-      "src": "./app-144.png",
-      "sizes": "144x144",
-      "type": "image/png"
+      "purpose": "any maskable"
     }
   ]
 }
