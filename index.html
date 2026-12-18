@@ -4,6 +4,31 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111"><meta name="description" content="دليل المحلات والمشاريع المنزلية في قرية العجائجة"><link rel="manifest" href="manifest.webmanifest"><title>محلات العجائجة</title>
 <style>
 :root{--bg:#0d0e10;--panel:#181a1e;--gold:#d8ad52;--gold2:#f4d58b;--muted:#b8b8b8;--line:#343434}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#292219 0,#0d0e10 42%);color:#fff;font-family:Tahoma,Arial,sans-serif}.wrap{max-width:1100px;margin:auto;padding:16px}header{text-align:center;padding:18px 12px 22px;border-bottom:1px solid #5c4826;background:linear-gradient(135deg,#17130e,#101114)}header h1{color:var(--gold2);font-size:clamp(27px,6vw,42px);margin:0 0 10px}header p{margin:0;color:#ddd;line-height:1.8}.poster{display:block;width:100%;height:auto;max-height:390px;object-fit:cover;border:1px solid #80612e;border-radius:17px;margin:8px auto 20px;box-shadow:0 8px 25px #0008}.poster-project{max-height:300px}h2{color:var(--gold2);margin:8px 0 16px}.sub{color:var(--muted);line-height:1.8}.homegrid,.subgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}.cat,.subcat{min-height:88px;border:1px solid #80612e;border-radius:15px;background:linear-gradient(145deg,#28231b,#17181b);color:#f5d68e;font-weight:bold;font-size:16px;box-shadow:0 5px 16px #0005;padding:14px}.cat small{display:block;color:#bbb;font-size:12px;font-weight:normal;margin-top:6px}@media(min-width:650px){.homegrid{grid-template-columns:repeat(3,1fr)}.subgrid{grid-template-columns:repeat(3,1fr)}}button,input,select,textarea{font:inherit;border-radius:10px;padding:12px;border:1px solid var(--line)}button{cursor:pointer;background:var(--gold);color:#17130b;font-weight:bold}button:disabled{opacity:.55;cursor:wait}button.secondary{background:#303239;color:white}button.danger{background:#963d3d;color:white}input,select,textarea{background:#111318;color:#fff;width:100%;min-width:0}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.toolbar>*{flex:1}.panel{background:#17191d;border:1px solid #554326;border-radius:16px;padding:16px;margin:18px 0}.banner{background:linear-gradient(110deg,#2a2114,#151619);border:1px solid #80612e;border-radius:16px;padding:18px;text-align:center;line-height:1.9}.banner strong{color:var(--gold2)}.banner a{display:inline-block;text-decoration:none;margin-top:8px;background:#187b4b;color:white;padding:11px 18px;border-radius:10px;font-weight:bold}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden}.card img{width:100%;height:175px;object-fit:cover;background:#292929}.cardbody{padding:14px}.card h3{color:var(--gold2);margin:0 0 8px}.meta{color:#c5c5c5;font-size:14px;line-height:1.8}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.actions a,.actions button{flex:1;text-align:center;text-decoration:none;padding:10px;border-radius:9px;font-weight:bold;min-width:90px}.call{background:#16804c;color:white}.wa{background:#087c68;color:white}.fb{background:#2457a6;color:white}.vid{background:#343943;color:white}.badge{display:inline-block;background:#76551c;color:#ffe4a1;border:1px solid #b88d3e;border-radius:20px;padding:4px 10px;font-size:12px;margin-bottom:7px}.offer{background:#2b2417;border:1px solid #8c6725;color:#f1dcae;border-radius:10px;padding:10px;margin-top:10px;line-height:1.8}.admininfo{font-size:12px;color:#bbb;border-top:1px solid #444;margin-top:10px;padding-top:8px;line-height:1.9}.history{background:#101114;padding:8px;border-radius:8px;margin-top:6px}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.wide{grid-column:1/-1}.hidden{display:none!important}.hint{font-size:13px;color:#aaa;line-height:1.8}#status{color:#bbb;text-align:center;padding:10px}.back{margin:10px 0}footer{text-align:center;color:#888;padding:25px;font-size:12px}.section-label{color:var(--gold2);margin-top:20px}
+/* الواجهة الرئيسية: الصورة فقط */
+body > header,
+body > footer {
+  display: none !important;
+}
+
+/* إخفاء لوحة الإدارة عند البداية */
+#adminPanel {
+  display: none !important;
+}
+
+/* إظهار لوحة الإدارة عند الضغط على زر المدير */
+#adminPanel.poster-admin-open {
+  display: block !important;
+}
+
+/* إخفاء النصوص القديمة */
+#home h2,
+#home p,
+#home #homeCats,
+#home .banner,
+#projectsArea h3,
+#projectsArea #homeSubButtons {
+  display: none !important;
+}
 </style></head>
 <body>
 <header><div class="wrap"><h1>محلات العجائجة</h1><p>دليلك المحلي للتسوّق والخدمات والمشاريع المنزلية<br>قرية العجائجة · بلدية جبالة · دائرة ندرومة · ولاية تلمسان</p></div></header>
