@@ -1,42 +1,58 @@
 (() => {
   "use strict";
 
+  const $ = id => document.getElementById(id);
+
+  const home = $("home");
+  const listing = $("listing");
+  const projectsArea = $("projectsArea");
+
+  if (!home || !listing || !projectsArea) return;
+  if (window.posterUIStarted) return;
+  window.posterUIStarted = true;
+
   const css = `
-    #posterHome,
-    #posterProjects {
-      position: relative;
-      width: 100%;
-      max-width: 760px;
-      margin: 0 auto;
-      line-height: 0;
+    #posterHome,#posterProjects {
+      position:relative;
+      width:100%;
+      max-width:760px;
+      margin:8px auto 20px;
+      line-height:0;
+      overflow:hidden;
     }
 
-    #posterHome img,
-    #posterProjects img {
-      display: block;
-      width: 100%;
-      height: auto;
+    #posterHome img,#posterProjects img {
+      display:block;
+      width:100%;
+      height:auto;
+      max-height:none;
+      object-fit:contain;
+      margin:0;
+      border:1px solid #80612e;
+      border-radius:17px;
+      box-shadow:0 8px 25px #0008;
     }
 
     .poster-hit {
-      position: absolute;
-      display: block;
-      border: 0 !important;
-      border-radius: 0 !important;
-      padding: 0 !important;
-      margin: 0 !important;
-      background: transparent !important;
-      box-shadow: none !important;
-      min-width: 0 !important;
-      line-height: normal !important;
-      z-index: 10;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
+      position:absolute;
+      display:block;
+      border:0!important;
+      border-radius:0!important;
+      padding:0!important;
+      margin:0!important;
+      background:transparent!important;
+      box-shadow:none!important;
+      min-width:0!important;
+      min-height:0!important;
+      line-height:normal!important;
+      z-index:20;
+      cursor:pointer;
+      -webkit-tap-highlight-color:transparent;
     }
 
     .poster-hit:focus-visible {
-      outline: 3px solid white !important;
-      background: #ffffff22 !important;
+      outline:3px solid white!important;
+      background:#ffffff22!important;
     }
 
     #posterHome .barber {left:2%;top:22.5%;width:31%;height:13%}
@@ -55,117 +71,174 @@
     #posterHome .delivery {left:34%;top:63.5%;width:32%;height:12.5%}
     #posterHome .home-projects {left:67%;top:63.5%;width:31%;height:12.5%}
 
-    #posterHome .contact-hit {left:4%;top:89%;width:46%;height:8%}
-    #posterHome .admin-hit {left:51%;top:89%;width:46%;height:8%}
+    #posterHome .contact-hit {
+      left:4%;top:89%;width:46%;height:8%;
+    }
 
-    #posterProjects .projects-back {left:1%;top:.5%;width:17%;height:10%}
-    #posterProjects .sub-sweets {left:51%;top:16%;width:47%;height:23%}
-    #posterProjects .sub-sewing {left:2%;top:16%;width:47%;height:23%}
-    #posterProjects .sub-gifts {left:51%;top:40%;width:47%;height:23%}
-    #posterProjects .sub-perfumes {left:2%;top:40%;width:47%;height:23%}
-    #posterProjects .sub-traditional {left:51%;top:64%;width:47%;height:23%}
-    #posterProjects .sub-handmade {left:2%;top:64%;width:47%;height:23%}
+    #posterHome .admin-hit {
+      left:51%;top:89%;width:46%;height:8%;
+    }
 
-    #posterHome[hidden],
-    #posterProjects[hidden] {
-      display: none !important;
+    #posterProjects .projects-back {
+      left:1%;top:.5%;width:17%;height:10%;
+    }
+
+    #posterProjects .sub-sweets {
+      left:51%;top:16%;width:47%;height:23%;
+    }
+
+    #posterProjects .sub-sewing {
+      left:2%;top:16%;width:47%;height:23%;
+    }
+
+    #posterProjects .sub-gifts {
+      left:51%;top:40%;width:47%;height:23%;
+    }
+
+    #posterProjects .sub-perfumes {
+      left:2%;top:40%;width:47%;height:23%;
+    }
+
+    #posterProjects .sub-traditional {
+      left:51%;top:64%;width:47%;height:23%;
+    }
+
+    #posterProjects .sub-handmade {
+      left:2%;top:64%;width:47%;height:23%;
+    }
+
+    #home > h2,
+    #home > p,
+    #home > #homeCats,
+    #home > .banner,
+    #projectsArea > h3,
+    #projectsArea > #homeSubButtons {
+      display:none!important;
+    }
+
+    #posterProjects[hidden],
+    #posterHome[hidden] {
+      display:none!important;
+    }
+
+    #projectsArea.poster-project-mode {
+      display:block!important;
+    }
+
+    #listing.poster-project-mode #listingTitle,
+    #listing.poster-project-mode #listingHint,
+    #listing.poster-project-mode .toolbar,
+    #listing.poster-project-mode #status,
+    #listing.poster-project-mode #shops {
+      display:none!important;
     }
   `;
 
-  if (!document.getElementById("poster-ui-style")) {
+  if (!$("poster-ui-style")) {
     const style = document.createElement("style");
     style.id = "poster-ui-style";
     style.textContent = css;
     document.head.appendChild(style);
   }
 
-  const home = document.getElementById("home");
-  const listing = document.getElementById("listing");
-  const admin = document.getElementById("adminPanel");
+  const homeImage = home.querySelector("img.poster");
+  const projectImage = projectsArea.querySelector("img.poster-project");
 
-  if (!home || !listing) return;
+  if (!homeImage || !projectImage) {
+    console.error("لم يتم العثور على صور الواجهتين الأصلية.");
+    return;
+  }
 
-  // منع إنشاء الواجهات أكثر من مرة
-  if (document.getElementById("posterHome")) return;
+  function createWrapper(id, image) {
+    const wrapper = document.createElement("div");
+    wrapper.id = id;
+    image.parentNode.insertBefore(wrapper, image);
+    wrapper.appendChild(image);
+    return wrapper;
+  }
 
-  const makeHit = (parent, cls, label, fn) => {
+  const homePoster = createWrapper("posterHome", homeImage);
+  const projectPoster = createWrapper("posterProjects", projectImage);
+
+  function makeHit(parent, cls, label, action) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "poster-hit " + cls;
     button.setAttribute("aria-label", label);
     button.title = label;
-    button.addEventListener("click", fn);
+    button.addEventListener("click", action);
     parent.appendChild(button);
-  };
+  }
 
-  // إنشاء صورة الواجهة الرئيسية دون مسح محتويات التطبيق
-  const homePoster = document.createElement("div");
-  homePoster.id = "posterHome";
-  homePoster.innerHTML =
-    '<img src="./home-poster.png" alt="الواجهة الرئيسية لمحلات العجائجة">';
-
-  // إنشاء واجهة المشاريع المنزلية
-  const projectPoster = document.createElement("div");
-  projectPoster.id = "posterProjects";
-  projectPoster.hidden = true;
-  projectPoster.innerHTML =
-    '<img src="./projects-poster.png" alt="المشاريع المنزلية">';
-
-  // إضافة الواجهتين دون استعمال innerHTML لمسح الصفحة
-  home.appendChild(homePoster);
-  home.appendChild(projectPoster);
-
-  const clickExistingCategory = (id) => {
-    const button = document.querySelector(
+  function clickCategory(id) {
+    const button = home.querySelector(
       '#homeCats [data-cat="' + id + '"]'
     );
 
-    if (button) {
-      button.click();
-      return true;
+    if (!button) {
+      console.error("القسم غير موجود:", id);
+      return false;
     }
 
-    console.warn("لم يتم العثور على القسم:", id);
-    return false;
-  };
+    button.click();
+    return true;
+  }
 
-  const showHome = () => {
+  function showMainHome() {
     listing.classList.add("hidden");
     home.classList.remove("hidden");
 
     homePoster.hidden = false;
     projectPoster.hidden = true;
 
+    listing.classList.remove("poster-project-mode");
+    projectsArea.classList.remove("poster-project-mode");
+
     window.scrollTo(0, 0);
-  };
+  }
 
-  const openSub = (subcategory) => {
-    const opened = clickExistingCategory("home");
+  function showProjects() {
+    if (!clickCategory("home")) return;
 
-    if (!opened) return;
+    home.classList.add("hidden");
+    listing.classList.remove("hidden");
+
+    listing.classList.add("poster-project-mode");
+    projectsArea.classList.add("poster-project-mode");
 
     homePoster.hidden = true;
+    projectPoster.hidden = false;
+
+    window.scrollTo(0, 0);
+  }
+
+  function showProjectResults(subcategory) {
+    const button = projectsArea.querySelector(
+      '#homeSubButtons [data-sub="' + subcategory + '"]'
+    );
+
+    if (!button) {
+      console.error("النشاط المنزلي غير موجود:", subcategory);
+      return;
+    }
+
+    button.click();
+
     projectPoster.hidden = true;
+    listing.classList.remove("poster-project-mode");
+    projectsArea.classList.remove("poster-project-mode");
 
-    listing.classList.remove("hidden");
-    home.classList.add("hidden");
+    const filter = $("subFilter");
 
-    setTimeout(() => {
-      const select = document.getElementById("subFilter");
+    if (filter) {
+      filter.value = subcategory;
+      filter.dispatchEvent(new Event("change", { bubbles:true }));
+    }
 
-      if (select) {
-        select.value = subcategory;
-        select.dispatchEvent(
-          new Event("change", { bubbles: true })
-        );
-      }
+    window.scrollTo(0, 0);
+  }
 
-      window.scrollTo(0, 0);
-    }, 150);
-  };
-
-  // الأقسام الرئيسية
-  const mainCats = [
+  const categories = [
     ["barber", "حلاقة وتجميل"],
     ["food", "مطاعم ومقاهي"],
     ["clothes", "ملابس وأحذية"],
@@ -179,70 +252,59 @@
     ["delivery", "نقل وتوصيل"]
   ];
 
-  mainCats.forEach(([id, label]) => {
-    makeHit(homePoster, id, label, () => {
-      clickExistingCategory(id);
-    });
+  categories.forEach(([id, label]) => {
+    makeHit(homePoster, id, label, () => clickCategory(id));
   });
 
-  // المشاريع المنزلية
   makeHit(
     homePoster,
     "home-projects",
     "مشاريع منزلية",
-    () => {
-      homePoster.hidden = true;
-      projectPoster.hidden = false;
-      window.scrollTo(0, 0);
-    }
+    showProjects
   );
 
-  // التواصل مع المدير
   makeHit(
     homePoster,
     "contact-hit",
-    "التواصل مع المدير",
+    "التواصل مع المدير عبر فيسبوك",
     () => {
-      const contact = document.getElementById("contactAdmin");
-
+      const contact = $("contactAdmin");
       if (contact) {
-        contact.click();
+        window.open(contact.href, "_blank", "noopener");
       }
     }
   );
 
-  // دخول المدير
   makeHit(
     homePoster,
     "admin-hit",
     "دخول المدير",
     () => {
+      const admin = $("adminPanel");
+      const toggle = $("adminToggle");
+
       if (admin) {
-        admin.scrollIntoView({ behavior: "smooth" });
+        admin.scrollIntoView({ behavior:"smooth" });
       }
 
-      const toggle = document.getElementById("adminToggle");
-      const login = document.getElementById("loginBox");
-
-      if (
-        login &&
-        login.classList.contains("hidden") &&
-        toggle
-      ) {
-        toggle.click();
+      if (toggle) {
+        setTimeout(() => {
+          const login = $("loginBox");
+          if (login && login.classList.contains("hidden")) {
+            toggle.click();
+          }
+        }, 350);
       }
     }
   );
 
-  // الرجوع من واجهة المشاريع
   makeHit(
     projectPoster,
     "projects-back",
     "الرجوع للرئيسية",
-    showHome
+    showMainHome
   );
 
-  // الأنشطة المنزلية الستة
   const subs = [
     ["sub-sweets", "حلويات ومأكولات منزلية"],
     ["sub-sewing", "خياطة وتطريز"],
@@ -257,21 +319,21 @@
       projectPoster,
       cls,
       label,
-      () => openSub(label)
+      () => showProjectResults(label)
     );
   });
 
-  // زر الرجوع من قائمة المحلات
-  const back = document.getElementById("backHome");
+  const backButton = $("backHome");
 
-  if (back) {
-    back.addEventListener("click", () => {
+  if (backButton) {
+    backButton.addEventListener("click", () => {
       setTimeout(() => {
         if (listing.classList.contains("hidden")) {
-          showHome();
+          showMainHome();
         }
-      }, 100);
+      }, 50);
     });
   }
 
+  console.log("تم تشغيل واجهات الصور وأزرار الضغط.");
 })();
